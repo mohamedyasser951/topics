@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:topics/cubit/video_cubit.dart';
 import 'package:topics/video_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -13,7 +15,13 @@ class HomeScreen extends StatelessWidget {
           onPressed: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const VideoScreen()),
+              MaterialPageRoute(
+                builder:
+                    (context) => BlocProvider(
+                      create: (context) => VideoCubit(),
+                      child: const VideoScreen(),
+                    ),
+              ),
             );
           },
           child: const Text('Go to Video'),

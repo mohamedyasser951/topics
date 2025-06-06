@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:topics/home_screen.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -11,7 +12,7 @@ class App extends StatelessWidget {
       theme: ThemeData(
         primarySwatch: Colors.teal,
       ),
-      home: const Placeholder(),
+      home: const HomeScreen(),
     );
   }
 }
